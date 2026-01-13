@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room Details</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+
+        {% if room.image %}
+            <img src="{{ room.image }}" class="card-img-top" alt="Room Image">
+        {% else %}
+            <p class="text-center mt-3">No Image Available</p>
+        {% endif %}
+
+        <div class="card-body">
+            <h3 class="card-title">{{ room.room_type }} Room</h3>
+            <h4 class="text-success">₹{{ room.price_per_night }}</h4>
+
+            <p class="card-text">
+                {{ room.description }}
+            </p>
+
+            <p><strong>Capacity:</strong> {{ room.beds }} people</p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if room.is_available %}
+                    ✅ Available
+                {% else %}
+                    ❌ Booked
+                {% endif %}
+            </p>
+
+            <a href="#" class="btn btn-primary w-100">Confirm Booking</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
